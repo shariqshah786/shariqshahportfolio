@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Design tokens — Dark Ink (default) & Warm Paper Light
+   ========================================================================== */
+
+:root {
+  --bg: #f6f3ec;
+  --surface: #fffcf6;
+  --surface-elevated: #efeae0;
+  --surface-glass: rgba(255, 252, 246, 0.82);
+  --border: rgba(20, 23, 30, 0.11);
+  --border-strong: rgba(143, 106, 46, 0.45);
+  --fg: #14171e;
+  --fg-muted: #4b5260;
+  --fg-subtle: #666d7a;
+  --accent: #8f6a2e;
+  --accent-hover: #7a5822;
+  --accent-soft: rgba(143, 106, 46, 0.11);
+  --accent-fg: #fffcf6;
+  --shadow-soft: 0 20px 50px -24px rgba(20, 23, 30, 0.16);
+  --shadow-pill: 0 12px 32px -12px rgba(20, 23, 30, 0.14);
+  --grain-opacity: 0.028;
+  --spotlight-color: rgba(143, 106, 46, 0.12);
+}
+
+.dark {
+  --bg: #0b0d12;
+  --surface: #11151d;
+  --surface-elevated: #171c26;
+  --surface-glass: rgba(17, 21, 29, 0.78);
+  --border: rgba(242, 238, 230, 0.1);
+  --border-strong: rgba(200, 164, 106, 0.48);
+  --fg: #f2eee6;
+  --fg-muted: #9fa6b3;
+  --fg-subtle: #78808f;
+  --accent: #c8a46a;
+  --accent-hover: #d8b780;
+  --accent-soft: rgba(200, 164, 106, 0.14);
+  --accent-fg: #0b0d12;
+  --shadow-soft: 0 28px 64px -28px rgba(0, 0, 0, 0.72);
+  --shadow-pill: 0 18px 40px -16px rgba(0, 0, 0, 0.65);
+  --grain-opacity: 0.032;
+  --spotlight-color: rgba(200, 164, 106, 0.15);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ==========================================================================
+   Base styles
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Very light fixed film grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Subtle horizontal scrollbar hiding for carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Slow CSS marquee for LogoLoop fallback & reduced-motion safety */
+@keyframes logo-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-logo-marquee {
+  animation: logo-marquee 38s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-logo-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -4%, 0) scale(1.06);
+  }
+}
+
+.aurora-drift {
+  animation: aurora-drift 18s ease-in-out infinite;
+}
+
+.aurora-drift-slow {
+  animation: aurora-drift 26s ease-in-out infinite reverse;
+}
+
+/* Sticky card stack offset: tighter on mobile, generous on desktop */
+.work-stack-card {
+  top: calc(4.75rem + var(--stack-idx, 0) * 10px);
+}
+
+@media (min-width: 1024px) {
+  .work-stack-card {
+    top: calc(5.5rem + var(--stack-idx, 0) * 16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-logo-marquee,
+  .aurora-drift,
+  .aurora-drift-slow {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

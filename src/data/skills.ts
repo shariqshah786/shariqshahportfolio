@@ -1,0 +1,86 @@
+import type { SkillGroup } from "@/types/portfolio";
+
+export const skillGroups: SkillGroup[] = [
+  {
+    id: "frontend",
+    title: "Frontend",
+    subtitle: "Interfaces built for clarity, speed and responsive everyday use.",
+    span: "wide",
+    items: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "Tailwind CSS",
+      "HTML5",
+      "CSS3",
+      "Bootstrap",
+    ],
+  },
+  {
+    id: "backend-data",
+    title: "Backend & Data",
+    subtitle: "APIs, databases, auth and payment flows behind business software.",
+    span: "standard",
+    items: [
+      "MongoDB",
+      "Supabase",
+      "Node.js",
+      "REST APIs",
+      "Clerk Auth",
+      "Razorpay",
+      "Twilio OTP",
+      "Django",
+      "MySQL",
+      "PHP",
+      "Python",
+    ],
+  },
+  {
+    id: "tools-deployment",
+    title: "Tools & Deployment",
+    subtitle: "Version control, CMS builds, AI APIs and modern hosting.",
+    span: "standard",
+    items: [
+      "Git & GitHub",
+      "Vercel",
+      "Netlify",
+      "Gemini API",
+      "WordPress",
+      "Shopify",
+      "Performance & SEO",
+    ],
+  },
+  {
+    id: "business-ops",
+    title: "Business & Operations",
+    subtitle:
+      "Real-world operations and growth work that keeps software grounded in how teams actually work.",
+    span: "wide",
+    items: [
+      "Back Office Operations",
+      "Inventory & Ledger Workflows",
+      "ERP & CRM Requirements",
+      "AI Automation (Freelance)",
+      "Social Media Marketing (Freelance)",
+      "Cross-team Communication",
+    ],
+  },
+];
+
+export const techLoopItems = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Tailwind CSS",
+  "MongoDB",
+  "Node.js",
+  "Supabase",
+  "Clerk",
+  "Razorpay",
+  "GitHub",
+  "Vercel",
+  "Netlify",
+  "Gemini API",
+  "WordPress",
+];
